@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10182a">
+
+    <title>SmartCalc - All in One Calculator</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">S</div>
+
+            <div>
+                <h2>SmartCalc</h2>
+                <small>All in One Calculator</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <button class="nav-btn active" data-page="calculator">
+            <span>▦</span> Calculator
+        </button>
+
+        <button class="nav-btn" data-page="unit">
+            <span>⇄</span> Unit Converter
+        </button>
+
+        <button class="nav-btn" data-page="currency">
+            <span>💱</span> Currency Converter
+        </button>
+
+        <button class="nav-btn" data-page="history">
+            <span>◷</span> History
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="user-profile">
+                <div class="avatar">S</div>
+
+                <div>
+                    <strong>SmartCalc</strong>
+                    <small>Version 1.0</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Calculator</h1>
+
+                <p id="pageDescription">
+                    Perform your calculations quickly and easily.
+                </p>
+            </div>
+
+            <button id="themeBtn" class="theme-btn">☀</button>
+        </header>
+
+        <!-- CALCULATOR PAGE -->
+        <section class="page active" id="calculatorPage">
+
+            <div class="calculator-layout">
+
+                <div class="calculator-card">
+
+                    <div class="calculator-top">
+                        <span class="online-dot"></span>
+                        BASIC CALCULATOR
+                    </div>
+
+                    <div class="display">
+                        <div id="expression">Ready to calculate</div>
+                        <div id="result">0</div>
+                    </div>
+
+                    <div class="keypad">
+
+                        <button class="function" data-action="clear">AC</button>
+                        <button class="function" data-action="delete">DEL</button>
+                        <button class="function" data-value="%">%</button>
+                        <button class="operator" data-value="/">÷</button>
+
+                        <button data-value="7">7</button>
+                        <button data-value="8">8</button>
+                        <button data-value="9">9</button>
+                        <button class="operator" data-value="*">×</button>
+
+                        <button data-value="4">4</button>
+                        <button data-value="5">5</button>
+                        <button data-value="6">6</button>
+                        <button class="operator" data-value="-">−</button>
+
+                        <button data-value="1">1</button>
+                        <button data-value="2">2</button>
+                        <button data-value="3">3</button>
+                        <button class="operator" data-value="+">+</button>
+
+                        <button class="function" data-action="sign">+/-</button>
+                        <button data-value="0">0</button>
+                        <button data-value=".">.</button>
+                        <button class="equal" data-action="calculate">=</button>
+
+                    </div>
+
+                    <div class="calculator-footer">
+                        <span>⌨ Keyboard supported</span>
+                        <span>Enter = Calculate</span>
+                    </div>
+
+                </div>
+
+                <!-- SIDE INFORMATION -->
+                <div class="side-info">
+
+                    <div class="info-card">
+                        <div class="info-icon">◷</div>
+                        <h3>Calculation History</h3>
+                        <p>Keep track of your previous calculations.</p>
+
+                        <button class="text-btn" data-goto="history">
+                            View History →
+                        </button>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">⇄</div>
+                        <h3>Unit Converter</h3>
+                        <p>Convert measurements between different units.</p>
+
+                        <button class="text-btn" data-goto="unit">
+                            Open Converter →
+                        </button>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">💱</div>
+                        <h3>Currency Converter</h3>
+                        <p>Convert international currencies into PKR and more.</p>
+
+                        <button class="text-btn" data-goto="currency">
+                            Convert Currency →
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- UNIT CONVERTER PAGE -->
+        <section class="page" id="unitPage">
+
+            <div class="converter-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Unit Converter</h2>
+                        <p>Convert different measurement units.</p>
+                    </div>
+
+                    <span class="heading-icon">⇄</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="unitCategory">Select Category</label>
+
+                    <select id="unitCategory">
+                        <option value="length">Length</option>
+                        <option value="weight">Weight</option>
+                        <option value="temperature">Temperature</option>
+                        <option value="area">Area</option>
+                        <option value="volume">Volume</option>
+                        <option value="time">Time</option>
+                    </select>
+                </div>
+
+                <div class="converter-grid">
+
+                    <div class="form-group">
+                        <label for="unitAmount">Enter Amount</label>
+
+                        <input
+                            type="number"
+                            id="unitAmount"
+                            placeholder="Enter value"
+                            value="1"
+                            step="any"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="unitFrom">From</label>
+                        <select id="unitFrom"></select>
+                    </div>
+
+                    <div class="swap-container">
+                        <button id="swapUnits" class="swap-btn">⇄</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="unitTo">To</label>
+                        <select id="unitTo"></select>
+                    </div>
+
+                </div>
+
+                <button id="convertUnit" class="primary-btn">
+                    Convert Unit
+                </button>
+
+                <div class="conversion-result">
+                    <small>CONVERSION RESULT</small>
+                    <h2 id="unitResult">1 Meter</h2>
+                    <p id="unitDetails">Enter an amount to convert.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CURRENCY CONVERTER PAGE -->
+        <section class="page" id="currencyPage">
+
+            <div class="converter-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Currency Converter</h2>
+                        <p>Convert currencies using exchange-rate data.</p>
+                    </div>
+
+                    <span class="heading-icon">💱</span>
+                </div>
+
+                <div class="rate-status" id="rateStatus">
+                    Checking exchange rates...
+                </div>
+
+                <div class="form-group">
+                    <label for="currencyAmount">Amount</label>
+
+                    <input
+                        type="number"
+                        id="currencyAmount"
+                        value="1"
+                        min="0"
+                        step="any"
+                    >
+                </div>
+
+                <div class="currency-grid">
+
+                    <div class="form-group">
+                        <label for="currencyFrom">From Currency</label>
+                        <select id="currencyFrom"></select>
+                    </div>
+
+                    <div class="swap-container">
+                        <button id="swapCurrency" class="swap-btn">⇄</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="currencyTo">To Currency</label>
+                        <select id="currencyTo"></select>
+                    </div>
+
+                </div>
+
+                <button id="convertCurrency" class="primary-btn">
+                    Convert Currency
+                </button>
+
+                <div class="conversion-result currency-result">
+                    <small>CONVERTED AMOUNT</small>
+
+                    <h2 id="currencyResult">--</h2>
+
+                    <p id="currencyDetails">
+                        Select currencies to get started.
+                    </p>
+                </div>
+
+                <div class="currency-note">
+                    Exchange rates are indicative and may differ from
+                    bank or money-exchange rates.
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- HISTORY PAGE -->
+        <section class="page" id="historyPage">
+
+            <div class="history-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Calculation History</h2>
+                        <p>All your previous calculations and conversions.</p>
+                    </div>
+
+                    <button id="clearHistory" class="danger-btn">
+                        Clear All
+                    </button>
+                </div>
+
+                <div class="history-stats">
+
+                    <div>
+                        <span id="historyCount">0</span>
+                        <small>Total Records</small>
+                    </div>
+
+                    <div>
+                        <span>Database</span>
+                        <small>Storage</small>
+                    </div>
+
+                </div>
+
+                <div id="historyList" class="history-list">
+
+                    <div class="empty-state">
+                        <span>◷</span>
+                        <h3>No History Yet</h3>
+                        <p>Your calculations will appear here.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <span>SmartCalc © 2026</span>
+            <span>All your calculations in one place.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
